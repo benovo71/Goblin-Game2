@@ -1,11 +1,11 @@
-import './styles.css';
-import goblinImage from './img/goblin.png';
+import "./styles.css";
+import goblinImage from "./img/goblin.png";
 
 // 🎯 Конфигурация игры — все "магические" значения вынесены сюда
 const CONFIG = {
-  GRID_SIZE: 4,           // Размер сетки: 4x4
+  GRID_SIZE: 4, // Размер сетки: 4x4
   MOVE_INTERVAL_MS: 1000, // Интервал перемещения гоблина (мс)
-  CELL_SIZE_PX: 100,      // Размер ячейки в пикселях (для возможного использования в JS)
+  CELL_SIZE_PX: 100, // Размер ячейки в пикселях (для возможного использования в JS)
 };
 
 // Вычисляемые константы
@@ -15,13 +15,13 @@ class Game {
   constructor(config = {}) {
     // Позволяем переопределять конфиг для тестов
     this.config = { ...CONFIG, ...config };
-    
-    this.board = document.getElementById('game-board');
+
+    this.board = document.getElementById("game-board");
     this.cells = [];
     this.currentPosition = null;
     this.goblin = null;
     this.intervalId = null;
-    
+
     this.init();
   }
 
@@ -35,20 +35,20 @@ class Game {
   createBoard() {
     // Создаем игровое поле GRID_SIZE x GRID_SIZE
     for (let i = 0; i < CELLS_COUNT; i++) {
-      const cell = document.createElement('div');
-      cell.classList.add('cell');
+      const cell = document.createElement("div");
+      cell.classList.add("cell");
       cell.dataset.index = i;
-      this.board.appendChild(cell);
+      this.board.append(cell);
       this.cells.push(cell);
     }
   }
 
   createGoblin() {
     // Создаем изображение гоблина
-    this.goblin = document.createElement('img');
+    this.goblin = document.createElement("img");
     this.goblin.src = goblinImage;
-    this.goblin.alt = 'Goblin';
-    this.goblin.classList.add('goblin');
+    this.goblin.alt = "Goblin";
+    this.goblin.classList.add("goblin");
   }
 
   getRandomPosition() {
@@ -66,7 +66,7 @@ class Game {
     // 🔄 Перемещаем гоблина: appendChild автоматически "забирает" узел у старого родителя
     // Использовать removeChild НЕ нужно — это ключевое требование задания
     this.cells[newPosition].appendChild(this.goblin);
-    
+
     this.currentPosition = newPosition;
   }
 
@@ -95,7 +95,7 @@ class Game {
 }
 
 // 🚀 Запуск после загрузки DOM
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
   new Game();
 });
 
